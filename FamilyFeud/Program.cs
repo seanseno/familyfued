@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace FamilyFeud
@@ -16,22 +17,30 @@ namespace FamilyFeud
 
             string filePath = @"C:\Sean\FamilyFeud\Questions\default.txt";
 
+            string question;
+            string[] answers;
+
             if (!File.Exists(filePath))
             {
-                MessageBox.Show($"File not found: {filePath}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                // If file doesn't exist, use fallback data
+                question = "No question file found!";
+                answers = new string[] { "Please create the question file.", "Default answer 1", "Default answer 2" };
             }
-
-            string[] lines = File.ReadAllLines(filePath);
-            if (lines.Length < 2)
+            else
             {
-                MessageBox.Show("File must have at least 1 question and 1 answer.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                string[] lines = File.ReadAllLines(filePath);
+                if (lines.Length < 2)
+                {
+                    question = lines.Length > 0 ? lines[0] : "Missing question text!";
+                    answers = new string[] { "Missing answers in file!" };
+                }
+                else
+                {
+                    question = lines[0];
+                    answers = new string[lines.Length - 1];
+                    Array.Copy(lines, 1, answers, 0, answers.Length);
+                }
             }
-
-            string question = lines[0];
-            string[] answers = new string[lines.Length - 1];
-            Array.Copy(lines, 1, answers, 0, answers.Length);
 
             // Pick primary and secondary monitors
             Screen primaryScreen = Screen.PrimaryScreen;
@@ -55,5 +64,4 @@ namespace FamilyFeud
             Application.Run(mainForm);
         }
     }
-
 }

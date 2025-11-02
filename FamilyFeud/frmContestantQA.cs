@@ -128,7 +128,7 @@ namespace FamilyFeud
                         if (blinkCount >= maxBlinks)
                         {
                             blinkTimer.Stop();
-                            lbl.BackColor = originalColor;
+                            lbl.BackColor = Color.LimeGreen;
                         }
                     };
                     blinkTimer.Start();
